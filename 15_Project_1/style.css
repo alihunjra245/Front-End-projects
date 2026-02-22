@@ -1,0 +1,98 @@
+/* Reset & Body */
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #000;
+    font-family: "Helvetica Neue", sans-serif;
+}
+
+/* Search Input */
+.search-input {
+    display: block;
+    width: 300px;
+    padding: 12px 20px;
+    border-radius: 30px;
+    border: 1px solid #333;
+    background: #111;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+    margin: 40px auto 20px; /* centered + spacing */
+}
+
+.search-input::placeholder {
+    color: #666;
+}
+
+.search-input:focus {
+    border-color: #666;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+/* Cards Container */
+.cards {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center; /* center row of cards */
+}
+
+/* Individual Card */
+.card {
+    position: relative;
+    width: 200px;
+    height: 300px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* Card Background Image */
+.bg-img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* Blurred Layer */
+.blurred-layer {
+    position: absolute;
+    inset: 0; /* top:0; right:0; bottom:0; left:0 */
+    background-size: cover;
+    background-position: bottom;
+    filter: blur(10px);
+    z-index: 1;
+    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1), rgba(0,0,0,0));
+    -webkit-mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-image: linear-gradient(to top, rgba(0,0,0,1), rgba(0,0,0,0));
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+}
+
+/* Card Content */
+.content {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    z-index: 2;
+    color: #fff;
+}
+
+.content h3 {
+    font-size: 14px;
+    font-weight: bold;
+    margin: 0 0 6px;
+}
+
+.content p {
+    font-size: 14px;
+    color: #ddd;
+    line-height: 1.4;
+    margin: 0;
+}
